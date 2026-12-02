@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titre %}Diagnostic d'écart de valorisation{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>Diagnostic d'écart de valorisation</h1>
+    <p class="badge">Démonstration technique · données d'exemple 100&nbsp;% fictives</p>
+  </div>
+</header>
+<main class="wrap">
+{% block contenu %}{% endblock %}
+</main>
+</body>
+</html>

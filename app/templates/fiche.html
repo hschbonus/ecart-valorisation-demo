@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block titre %}Fiche de diagnostic — {{ dossier.titre }}{% endblock %}
+{% block contenu %}
+{% set standalone = false %}
+{% include "_fiche_body.html" %}
+{% endblock %}

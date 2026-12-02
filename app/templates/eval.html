@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titre %}Métriques d'évaluation{% endblock %}
+{% block contenu %}
+<section class="panneau">
+  <h2>Métriques d'évaluation</h2>
+  <p>Rejeu des {{ metrics.dossiers }} dossiers fictifs d'exemple (avec et sans pièce). Le résultat de chaque dossier est comparé à celui attendu, écrit dans son fichier JSON. Sans clé API, le mode LLM est <code>fixture</code> : l'application fonctionne hors ligne.</p>
+  <table class="decomposition">
+    <tbody>
+      <tr><th scope="row">Taux d'écart correctement attribué</th>
+          <td class="num">{{ (metrics.taux_attribution_correcte * 100) | round(1) }}&nbsp;% ({{ metrics.details | selectattr('ok') | list | length }}/{{ metrics.dossiers }})</td></tr>
+      <tr><th scope="row">Durée moyenne par dossier</th><td class="num">{{ metrics.latence_ms_moyenne }} ms</td></tr>
+      <tr><th scope="row">Coût estimé total</th><td class="num">{{ metrics.cout_total_usd }} USD</td></tr>
+      <tr><th scope="row">Coût estimé moyen par dossier</th><td class="num">{{ metrics.cout_moyen_usd_par_dossier }} USD</td></tr>
+      <tr><th scope="row">Modes LLM utilisés</th><td class="num">{{ metrics.modes_llm }}</td></tr>
+    </tbody>
+  </table>
+  <h3>Détail par dossier</h3>
+  <table class="decomposition">
+    <thead>
+      <tr><th>Dossier</th><th>Attribution</th><th>Attendu</th><th class="num">Résidu</th><th>Mode LLM</th><th class="num">Durée du diagnostic</th><th class="num">Coût</th><th>OK</th></tr>
+    </thead>
+    <tbody>
+    {% for d in metrics.details %}
+      <tr>
+        <td>{{ d.dossier }}</td>
+        <td>{{ d.attribution | join(', ') }}</td>
+        <td>{{ d.attribution_attendue | join(', ') }}</td>
+        <td class="num">{{ '%.2f'|format(d.residuel_eur) }} €</td>
+        <td>{{ d.mode_llm }}</td>
+        <td class="num">{{ d.latence_ms }} ms</td>
+        <td class="num">{{ d.cout_estime_usd }} USD</td>
+        <td>{{ '✓' if d.ok else '✗' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p><a href="{{ url_for('index') }}">Retour au formulaire</a></p>
+</section>
+{% endblock %}

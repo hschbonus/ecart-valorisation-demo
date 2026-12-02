@@ -1,0 +1,9 @@
+{
+  "id": "cas-sans-piece",
+  "titre": "Cas 3 — sans la pièce (relevé incomplet)",
+  "description": "Même écart de -18 000,00 €, mais le relevé fourni s'arrête au retrait de 3 000,00 €. La fiche isole 15 000,00 € inexpliqués et indique la pièce à demander.",
+  "source_a": {"source": "Patrimoine", "date": "2026-10-31", "montant_eur": 182000.00},
+  "source_b": {"source": "Investir", "date": "2026-11-15", "montant_eur": 164000.00},
+  "releve": "releve_avant.csv",
+  "attendu": {"attribution": ["inexplique", "mouvement"], "residu_eur": -15000.0, "piece": true}
+}

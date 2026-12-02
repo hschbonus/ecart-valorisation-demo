@@ -1,0 +1,4 @@
+date,libelle,nature,montant,solde
+2026-10-31,Solde d'ouverture,autre,,100000.00
+2026-11-02,Retrait au distributeur de billets,mouvement,-3000.00,97000.00
+2026-11-05,Rachat de parts du fonds euros,mouvement,-5500.00,91500.00

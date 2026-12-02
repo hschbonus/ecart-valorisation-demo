@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="grid">
+  <section class="panneau">
+    <h2>Lancer un diagnostic</h2>
+    <form method="post" action="{{ url_for('diagnostic') }}">
+      <fieldset>
+        <legend>Dossier d'exemple</legend>
+        {% for d in dossiers %}
+        <label class="choix">
+          <input type="radio" name="dossier_id" value="{{ d.id }}"{% if loop.first %} checked{% endif %}>
+          <span><strong>{{ d.titre }}</strong><br>{{ d.description }}</span>
+        </label>
+        {% endfor %}
+        <label class="choix">
+          <input type="radio" name="dossier_id" value="">
+          <span><strong>Saisie manuelle</strong> (remplir les champs ci-dessous)</span>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Saisie manuelle</legend>
+        <div class="champ-ligne">
+          <label>Source A <input type="text" name="source_a_nom" value="Patrimoine" size="18"></label>
+          <label>Date A <input type="date" name="date_a" value="2026-10-31"></label>
+          <label>Montant A (€) <input type="text" name="montant_a" value="100000,00" size="12"></label>
+        </div>
+        <div class="champ-ligne">
+          <label>Source B <input type="text" name="source_b_nom" value="Investir" size="18"></label>
+          <label>Date B <input type="date" name="date_b" value="2026-11-15"></label>
+          <label>Montant B (€) <input type="text" name="montant_b" value="91500,00" size="12"></label>
+        </div>
+        <label class="champ">Relevé CSV (pièce)
+          <select name="releve">
+            <option value="">Aucun relevé</option>
+            {% for r in releves %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+          </select>
+        </label>
+      </fieldset>
+      <button class="bouton" type="submit">Lancer le diagnostic</button>
+    </form>
+  </section>
+  <aside class="panneau">
+    <h2>Comment ça marche</h2>
+    <ol>
+      <li><strong>Règle des dates</strong> : signale une comparaison entre deux dates de valorisation.</li>
+      <li><strong>Rapprochement de montants</strong> : subset-sum exact en centimes sur les lignes <code>mouvement</code> du relevé.</li>
+      <li><strong>Somme de contrôle</strong> : mouvements + correction + résiduel = écart, à 0,01 € près.</li>
+    </ol>
+    <p>Si un résidu persiste, un appel LLM <em>optionnel</em> extrait et <strong>cite</strong> les lignes du relevé qui l'expliquent (chaque citation est re-validée contre le CSV). Sans clé API, une <strong>fixture déterministe</strong> rejoue la réponse enregistrée : l'application fonctionne hors ligne.</p>
+    <p>L'explication produite doit être relue par une personne : l'application n'a pas de circuit de validation.</p>
+    <p><a href="{{ url_for('eval_page') }}">Voir les métriques d'évaluation</a> : rejeu des dossiers d'exemple (attribution correcte, durée du diagnostic, coût estimé par dossier).</p>
+  </aside>
+</div>
+{% endblock %}

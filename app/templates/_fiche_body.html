@@ -1,0 +1,74 @@
+<article class="fiche">
+  <header class="fiche-entete">
+    <div>
+      <p class="surtitre">Fiche de diagnostic</p>
+      <h2>{{ dossier.titre }}</h2>
+      <p class="meta">Générée le {{ genere_le }} {% if dossier.id != 'saisie-manuelle' %}· dossier d'exemple, données fictives{% endif %} · à faire relire par une personne</p>
+    </div>
+    <div class="ecart">
+      <span class="montant{% if diag.ecart_cents < 0 %} neg{% endif %}">{{ diag.ecart_cents | eur }}</span>
+      <span class="ecart-label">écart constaté</span>
+    </div>
+  </header>
+
+  <section class="avant-apres">
+    <div class="valorisation">
+      <h3>Avant</h3>
+      <p class="source">{{ diag.source_a.source }} · {{ diag.source_a.date }}</p>
+      <p class="montant">{{ diag.source_a.montant_cents | eur }}</p>
+    </div>
+    <div class="fleche" aria-hidden="true">→</div>
+    <div class="valorisation">
+      <h3>Après</h3>
+      <p class="source">{{ diag.source_b.source }} · {{ diag.source_b.date }}</p>
+      <p class="montant">{{ diag.source_b.montant_cents | eur }}</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Décomposition de l'écart</h3>
+    <table class="decomposition">
+      <thead>
+        <tr><th>Catégorie</th><th>Détail</th><th>Preuve</th><th class="num">Montant</th></tr>
+      </thead>
+      <tbody>
+      {% for c in diag.composants %}
+        <tr class="cat-{{ c.categorie }}">
+          <td>{{ c.categorie }}</td>
+          <td>{{ c.libelle }}</td>
+          <td>{{ c.citation or '—' }}</td>
+          <td class="num">{{ c.montant_cents | eur if c.montant_cents != 0 else '—' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">Somme de contrôle — écart = somme des composantes</td>
+          <td class="num">{{ 'OK ✓' if diag.somme_controle_ok else 'ERREUR ✗' }}</td>
+        </tr>
+      </tfoot>
+    </table>
+    {% if diag.resume_llm %}<p class="meta">Résumé du modèle : {{ diag.resume_llm }}</p>{% endif %}
+  </section>
+
+  {% if diag.piece_a_demander %}
+  <section class="alerte">
+    <h3>Pièce à demander</h3>
+    <p><strong>{{ diag.piece_a_demander }}</strong> — {{ diag.residuel_cents | eur }} restent inexpliqués sans cette pièce.</p>
+  </section>
+  {% endif %}
+
+  <footer class="fiche-pied">
+    <p class="meta">Mode LLM : <strong>{{ diag.mode_llm }}</strong>
+      {% if diag.tokens %}· tokens : {{ diag.tokens }}{% endif %}
+      · durée du diagnostic : {{ '%.1f'|format(diag.latence_ms) }} ms
+      · coût estimé : {{ '%.6f'|format(diag.cout_estime_usd) }} USD</p>
+    {% if not standalone %}
+    <p>
+      <a class="bouton" href="{{ url_for('telecharger', token=token) }}">Télécharger la fiche (HTML)</a>
+      <a class="bouton secondaire" href="{{ url_for('index') }}">Nouveau diagnostic</a>
+      <a class="bouton secondaire" href="{{ url_for('eval_page') }}">Métriques d'évaluation</a>
+    </p>
+    {% endif %}
+  </footer>
+</article>

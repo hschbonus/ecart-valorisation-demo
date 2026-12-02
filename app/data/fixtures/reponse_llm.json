@@ -1,0 +1,14 @@
+{
+  "mode": "fixture",
+  "modele_enregistre": "claude-sonnet-4-20250514 (réponse enregistrée le 2026-11-27, rejouée hors ligne)",
+  "exemples": [
+    {
+      "residuel_eur": -15000.0,
+      "citations": [
+        {"ligne": 3, "montant": -15000.0, "libelle": "Régularisation de solde - correction appliquée par la banque"}
+      ],
+      "resume": "La ligne 3 du relevé est une régularisation de solde de -15 000,00 € appliquée le 2026-11-10 ; elle explique à elle seule le résidu.",
+      "tokens": {"input": 512, "output": 118}
+    }
+  ]
+}

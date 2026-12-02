@@ -1,0 +1,9 @@
+{
+  "id": "cas-regle-seule",
+  "titre": "Cas 1 — la règle seule suffit",
+  "description": "Écart de -8 500,00 € entre deux valorisations à deux dates ; deux mouvements du relevé expliquent l'intégralité de l'écart. Aucun appel LLM nécessaire.",
+  "source_a": {"source": "Patrimoine", "date": "2026-10-31", "montant_eur": 100000.00},
+  "source_b": {"source": "Investir", "date": "2026-11-15", "montant_eur": 91500.00},
+  "releve": "releve_mouvements.csv",
+  "attendu": {"attribution": ["mouvement"], "residu_eur": 0.0, "piece": false}
+}

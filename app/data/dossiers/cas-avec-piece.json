@@ -1,0 +1,9 @@
+{
+  "id": "cas-avec-piece",
+  "titre": "Cas 2 — avec la pièce (relevé historique complet)",
+  "description": "Écart de -18 000,00 € ; le retrait de 3 000,00 € est rapproché par les règles, les 15 000,00 € restants sont attribués à une correction de solde citée (ligne 3) grâce au relevé complet.",
+  "source_a": {"source": "Patrimoine", "date": "2026-10-31", "montant_eur": 182000.00},
+  "source_b": {"source": "Investir", "date": "2026-11-15", "montant_eur": 164000.00},
+  "releve": "releve_apres.csv",
+  "attendu": {"attribution": ["correction", "mouvement"], "residu_eur": 0.0, "piece": false}
+}

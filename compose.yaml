@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-demo-fictive}
+      LLM_MODE: ${LLM_MODE:-auto}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports:
+      - "5000:5000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://localhost:5000/health', timeout=2)
+      interval: 10s
+      timeout: 3s
+      retries: 5
